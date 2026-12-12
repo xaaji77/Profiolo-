@@ -1,8 +1,7 @@
 import { FaLinkedinIn as Linkedin } from 'react-icons/fa6';
 import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Download } from 'lucide-react';
-
-const linkedin = 'https://www.linkedin.com/in/apdirahmn-ali';
+import { site } from '../data/site';
 
 export default function StudioAbout() {
   const signatureRef = useRef(null);
@@ -28,13 +27,24 @@ export default function StudioAbout() {
     <section className="about-section wrap" id="about" aria-labelledby="about-heading">
       <div className="about-studio">
         <div className="about-heading">
-          <div className="about-eyebrow">● ABOUT ME</div>
-          <h2 id="about-heading">Who is <em>Apdirahman?</em></h2>
+          <div className="about-eyebrow">
+            <span aria-hidden="true">●</span> ABOUT ME
+          </div>
+          <h2 id="about-heading">
+            Who is <em>Apdirahman?</em>
+          </h2>
         </div>
         <div className="about-grid">
           <div className="portrait-stage">
             <div className="portrait-frame">
-              <img src="/about-portrait.jpg" alt="Illustrated portrait of Apdirahman, also known as Apdow Jr" loading="lazy" onError={(event) => { if (!event.currentTarget.src.endsWith('/images/portrait-800.webp')) event.currentTarget.src = '/images/portrait-800.webp'; }} />
+              <img
+                src="/images/portrait-800.webp"
+                alt="Illustrated portrait of Apdirahman, also known as Apdow Jr"
+                width="800"
+                height="1200"
+                loading="lazy"
+                decoding="async"
+              />
               <div className="portrait-caption">Apdirahman / <span>Apdow Jr</span></div>
             </div>
             <span className="skill-badge skill-react">React</span>
@@ -54,11 +64,11 @@ export default function StudioAbout() {
               <div><strong>6+</strong><span>GITHUB REPOS</span></div>
             </div>
             <div className="about-actions">
-              <a className="about-action about-download" href="/Apdirahman-ApdowJr-CV.pdf" download><Download aria-hidden="true" size={16}/> Download CV</a>
-              <a className="about-action about-linkedin" href={linkedin} target="_blank" rel="noopener noreferrer"><Linkedin aria-hidden="true" size={16}/> LinkedIn <ArrowUpRight aria-hidden="true" size={14}/></a>
+              <a className="about-action about-download" href={site.cv} download><Download aria-hidden="true" size={16}/> Download CV</a>
+              <a className="about-action about-linkedin" href={site.linkedin} target="_blank" rel="noopener noreferrer"><Linkedin aria-hidden="true" size={16}/> LinkedIn <ArrowUpRight aria-hidden="true" size={14}/><span className="sr-only"> (opens in a new tab)</span></a>
               <span className="craft-tag">CODE · DESIGN · REPEAT</span>
             </div>
-            <div className={'signature ' + (signed ? 'signed' : '')} ref={signatureRef} aria-label="Apdow Jr signature">
+            <div className={'signature ' + (signed ? 'signed' : '')} ref={signatureRef} aria-hidden="true">
               <div>Apdow <span>Jr</span></div>
               <svg viewBox="0 0 220 22" aria-hidden="true"><defs><linearGradient id="signatureGradient" x1="0" x2="1" y1="0" y2="0"><stop stopColor="#8B5CF6"/><stop offset="1" stopColor="#F59E0B"/></linearGradient></defs><path d="M 5 17 C 55 5, 134 4, 210 11" fill="none" stroke="url(#signatureGradient)" strokeWidth="3" strokeLinecap="round"/></svg>
             </div>

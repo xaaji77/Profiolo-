@@ -4,6 +4,8 @@
 **Delivered as:** a rebuilt React landing page in this branch, plus this document.
 **Preview:** run `npm run dev` (the design is also deployable as-is).
 
+> **Status (December 2026):** sections 1–12 record the earlier Tailwind-era design iterations and are kept as history. The live page has since been rebuilt with a plain-CSS design system and a new component set. Section 13 documents the current implementation; treat the code as the source of truth when the two disagree.
+
 ---
 
 ## 1. What Apdow Jr offers, who it is for, and what visitors should do
@@ -345,3 +347,96 @@ A full copy and positioning pass from the owner, replacing the Qimeee working ti
 ### Verification
 
 `npm run lint` 0 warnings/0 errors; `npm run build` green; server-side render of the full page checked for missing copy or runtime errors; no `fixed` element other than the nav, skip link, and image lightbox, so nothing floats over the contact form or footer.
+
+---
+
+## 13. Current implementation — December 2026
+
+The live page is no longer the Tailwind rebuild described above. It keeps the
+same brand palette and conversion structure but uses a custom CSS system and a
+smaller set of focused components. This section replaces §9 as the file map.
+
+### Page order
+
+1. `SiteHeader` — sticky pill nav, desktop links, LinkedIn, persistent CTA, and
+   a disclosure-style mobile menu with scroll lock, Escape handling, outside
+   click dismissal, and focus restoration to the toggle.
+2. Hero — availability row, outcome-led H1, primary/secondary actions, trust
+   stats, and the `StudioShowcase` tabbed project switcher.
+3. Capabilities marquee — duplicated track for a seamless loop; pauses on
+   hover, on keyboard focus, and for `prefers-reduced-motion` users.
+4. Selected work — MideSync, Muke E, Apex Trail, and Taqib Creative cards,
+   followed by the filterable `TaqibArchive` gallery and native `<dialog>`
+   lightbox.
+5. About — dark section with portrait, positioning copy, stats, CV/LinkedIn
+   actions, and a signature that draws in when scrolled into view.
+6. Services — three offer cards with "best for" labels and deliverables.
+7. Process — four steps, timelines, and handover deliverables.
+8. Contact — copy/copy-email panel plus the validated enquiry form. A valid
+   submission opens a prefilled `mailto:` draft and shows an honest success
+   state with a clipboard fallback.
+9. Footer — wordmark, GitHub, LinkedIn, email, and back-to-top outside `<main>`.
+
+### Active files
+
+| File | Role |
+| --- | --- |
+| `src/App.jsx` | Page composition, project/service/process data |
+| `src/components/SiteHeader.jsx` | Navigation and mobile menu behaviour |
+| `src/components/StudioShowcase.jsx` | Hero tabs with arrow/Home/End keys |
+| `src/components/MideDashboard.jsx` | Decorative MideSync dashboard artwork |
+| `src/components/TaqibArchive.jsx` | Archive data, filters, preview, lightbox |
+| `src/components/StudioAbout.jsx` | About section and reveal-on-scroll signature |
+| `src/components/ContactSection.jsx` | Contact copy and copy-email action |
+| `src/components/ContactForm.jsx` | Validation, error focus, mailto draft, success state |
+| `src/components/Wordmark.jsx` | Shared wordmark link |
+| `src/data/site.js` | Brand, email, GitHub, LinkedIn, CV, form options |
+| `src/index.css` | Design system, polish pass, responsive and motion rules |
+| `scripts/prerender.js` | Server-renders `App` into `dist/index.html` |
+| `vercel.json` | Security headers and CSP |
+| `public/robots.txt`, `public/sitemap.xml` | Crawler metadata |
+
+The older components under `src/components/` (`Navbar`, `Hero`, `Tools`,
+`Services`, `Work`, `Process`, `About`, `Engagements`, `FAQ`, `Contact`,
+`Footer`, `Testimonials`, and `ui/*`) are not imported by the live page. They
+remain in the repository for reference and should not be treated as current UI.
+Removing them is a separate cleanup that needs owner approval.
+
+### Accessibility and resilience
+
+- One H1; skip link targets `<main id="main" tabIndex="-1">`; focus styles use
+  a light-on-dark and dark-on-light token.
+- Mobile menu uses `inert` and `aria-hidden` while closed; body scroll is
+  locked only while it is open.
+- Hero tabs implement the ARIA tabs pattern with a roving `tabIndex`.
+- Archive filters expose `aria-pressed`; result counts are announced in a live
+  region; the lightbox returns focus to the card that opened it.
+- Form errors are linked with `aria-describedby`, the first invalid field is
+  focused, and success/failure messages are announced.
+- Motion is reduced globally under `prefers-reduced-motion`, including the
+  marquee, signature, and decorative hover transforms.
+- All runtime images are local WebP files; external links use
+  `rel="noopener noreferrer"`. The contact form never claims a message was
+  sent, because it only opens the visitor's mail client.
+
+### Checks run
+
+- `./node_modules/.bin/oxlint src scripts vite.config.js` — exit 0, no findings.
+- `node ./node_modules/vite/bin/vite.js build` — exit 0; 2,221 modules;
+  `index.html` 3.84 kB, CSS 52.14 kB (11.82 kB gzip), JS 276.89 kB (84.86 kB
+  gzip).
+- `node scripts/prerender.js` — exit 0; `dist/index.html` contains the full
+  prerendered page and no duplicate IDs.
+- No automated browser or unit test suite is configured, so hydration,
+  responsive layouts, and clipboard/mail-client behaviour still need a manual
+  pass in a real browser.
+
+### Still open
+
+1. Real, attributable testimonials (none are invented today).
+2. A real form endpoint if submissions should not depend on the visitor's mail
+   client.
+3. Confirm the 24+ / 3+ / under-24h figures before publishing.
+4. Real project screenshots or case studies to strengthen the work section.
+5. Decide whether the unused Tailwind-era components and their dependencies
+   should be removed.

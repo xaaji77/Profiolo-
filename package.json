@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build && node scripts/prerender.js",
-    "lint": "oxlint",
+    "lint": "oxlint src scripts",
     "preview": "vite preview"
   },
   "dependencies": {
@@ -22,7 +22,6 @@
     "autoprefixer": "^10.7.1",
     "oxlint": "^1.94.0",
     "postcss": "^8.5.34",
-    "tailwindcss": "^3.4.19",
     "vite": "^8.4.0"
   }
 }
